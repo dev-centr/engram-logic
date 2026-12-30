@@ -1,0 +1,100 @@
+command "engram-logic" {
+  title "Engram-Logic"
+  summary "Self-revising neuro-symbolic code connectome and mutation benchmark"
+  description "Indexes D, TypeScript/JavaScript, and JSON fixtures into a typed property graph, runs cycle-safe defeasible rule resolution with weighted provenance semirings, records episodic engrams, localizes faults under full or partial observability, mints anonymous latent concept nodes on unseparated conflicts, compresses exception chains via wake-sleep refactoring, and benchmarks against a stateless context-slicing baseline across sequential repository mutations."
+  homepage "https://github.com/dev-centr/engram-logic"
+  docs "https://github.com/dev-centr/engram-logic#readme"
+  issues "https://github.com/dev-centr/engram-logic/issues"
+
+  topic "examples" {
+    summary "Common first commands"
+    inline #true
+    example "Index a codebase into a property graph JSON file" "engram-logic index ./fixtures/sample-app --out graph.json --json"
+    example "Query defeasible reachability for a target symbol" "engram-logic query graph.json \"fn:dispatch\" --context env=windows --json"
+    example "Verify a recorded engram against the current graph" "engram-logic verify graph.json --engram engram.json --json"
+    example "Revise a graph from a directory of episodic engrams" "engram-logic revise graph.json --engrams ./engrams --out graph.revised.json --json"
+    example "Run wake-sleep refactoring to compress exception bloat" "engram-logic refactor graph.json --out graph.refactored.json --json"
+    example "Run the 50-mutation benchmark vs stateless context slicing" "engram-logic bench --mutations 50 --json"
+  }
+
+  topic "commands" {
+    summary "Subcommands"
+    inline #true
+
+    topic "version" {
+      summary "Print the build version from VERSION"
+      content """
+        engram-logic version [--json]
+        engram-logic --version | -V
+        """
+    }
+
+    topic "index" {
+      summary "Parse D, TypeScript/JavaScript, and JSON files into a unified property graph"
+      content """
+        engram-logic index <dir> [--out FILE] [--json]
+
+        Extracts Layer 1 AST and dependency edges (calls, imports, inherits_from, implements, mutates, depends_on) alongside ontology, causal, and epistemic atoms.
+        """
+    }
+
+    topic "query" {
+      summary "Evaluate a cycle-safe defeasible rule query with provenance semiring weights"
+      depends-on "index"
+      content """
+        engram-logic query <graph> "<target>" [--from NODE] [--context k=v,...] [--json]
+
+        Resolves normally-true chains while respecting inhibits and blocks override edges and preserving backup paths (structural degeneracy).
+        """
+    }
+
+    topic "verify" {
+      summary "Compare expected proof states against observed assertions inside an engram"
+      depends-on "query"
+      content """
+        engram-logic verify <graph> --engram <file> [--json]
+
+        Exits 0 when every observed assertion matches the defeasible proof, 1 when divergence is detected (reporting exact or ranked suspect nodes/edges), and 2 on usage errors.
+        """
+    }
+
+    topic "revise" {
+      summary "Consolidate engrams, patch exceptions, or split conflicts with latent nodes"
+      depends-on "verify"
+      content """
+        engram-logic revise <graph> --engrams <dir> [--out FILE] [--proposer offline|openai] [--min-support N] [--min-macro N] [--json]
+
+        The offline proposer is deterministic and needs no API keys. The optional openai proposer reads ENGRAM_LOGIC_API_BASE, ENGRAM_LOGIC_API_KEY, and ENGRAM_LOGIC_MODEL from the environment.
+        """
+    }
+
+    topic "refactor" {
+      summary "Run a wake-sleep global refactoring pass over exception chains"
+      depends-on "revise"
+      content """
+        engram-logic refactor <graph> [--out FILE] [--min-bloat N] [--json]
+
+        Groups overlapping inhibits patches into reusable guard abstractions while preserving structural degeneracy and scoped provenance certificates.
+        """
+    }
+
+    topic "bench" {
+      summary "Run the sequential repository-mutation benchmark against stateless context slicing"
+      depends-on "refactor"
+      content """
+        engram-logic bench [--mutations N] [--seed N] [--json]
+
+        Defaults to 50 sequential mutations across breaking changes, conditional edge cases, hidden state invariants, qualification-problem bloat bursts, and recurring regressions.
+        """
+    }
+  }
+
+  topic "environment" {
+    summary "Optional environment variables for the OpenAI-compatible proposer"
+    content """
+      ENGRAM_LOGIC_API_BASE   Base URL for an OpenAI-compatible chat completions endpoint.
+      ENGRAM_LOGIC_API_KEY    Bearer token read at runtime only; never written to graphs or logs.
+      ENGRAM_LOGIC_MODEL      Model identifier sent to the endpoint.
+      """
+  }
+}

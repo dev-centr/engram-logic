@@ -1,0 +1,35 @@
+name "engram-logic"
+description "Self-revising neuro-symbolic code connectome with defeasible logic, provenance semirings, episodic engrams, and a 50-mutation benchmark."
+authors "Ryan Johnson"
+copyright "Copyright (c) 2026 DevCentr"
+license "MIT"
+homepage "https://github.com/dev-centr/engram-logic"
+
+targetName "engram-logic"
+targetPath "bin"
+sourcePaths "source"
+importPaths "source"
+stringImportPaths "."
+
+dependency "tgc" version="~>0.2.1"
+dependency "prohelp" version="~>0.9.0"
+
+versions "Tgc_default"
+
+libs "user32" platform="windows"
+
+configuration "application" {
+    targetType "executable"
+    mainSourceFile "source/app.d"
+}
+
+configuration "library" {
+    targetType "library"
+    excludedSourceFiles "source/app.d"
+}
+
+configuration "unittest" {
+    targetType "executable"
+    targetName "engram-logic-tests"
+    mainSourceFile "source/app.d"
+}

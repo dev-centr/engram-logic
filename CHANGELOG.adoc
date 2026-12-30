@@ -1,0 +1,13 @@
+= Changelog
+
+All notable changes to `engram-logic` are recorded here.
+
+== 0.1.0 — 2026-12-30
+
+=== Added
+* Unified property graph (`engram_logic.graph`) with Layer 1 AST/dependency edges (`calls`, `imports`, `inherits_from`, `implements`, `mutates`, `depends_on`), operational atoms (`is_a`, `instance_of`, `part_of`, `requires`, `causes`, `produces`, `inhibits`, `blocks`, `observed_in`, `derived_from`), anonymous `latent_concept` (`latent_state_N`) nodes, and a real source indexer for D, TypeScript/JavaScript, and JSON fixtures.
+* Cycle-safe defeasible logic engine (`engram_logic.solver`) with weighted provenance semirings, scoped provenance certificates, and automatic lifecycle transitions (`verified_rule`, `maybe_rule`, `contested_hypothesis`).
+* Episodic engram store, offline engram-to-rule consolidation, and macro-edge path compression with audit/rollback links (`engram_logic.engram`).
+* Algorithmic-debugging fault localization (exact on observable probes, spectrum-ranked suspect sets under partial observability), pluggable offline + env-configured OpenAI-compatible proposer interface, conflict-triggered latent node splitting, and wake-sleep global refactoring preserving structural degeneracy (`engram_logic.revision`).
+* Deterministic 50-sequential-repo-mutation benchmark comparing `engram-logic` against a `stateless-context-slice` baseline (`engram_logic.bench`).
+* FreeCLI-compliant CLI (`source/app.d`, `help.kdl`, `prohelp`, `termout`, `tgc`).

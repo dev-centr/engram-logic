@@ -1,0 +1,15 @@
+// Config and managed file ownership manifest (skill: config-file-ownership)
+owner "engram-logic" {
+  file "VERSION" {
+    scope "sole"
+    role "Single source of truth for the engram-logic release version."
+  }
+  file "help.kdl" {
+    scope "sole"
+    role "Authored FreeCLI help manual rendered by prohelp."
+  }
+  file "dub.sdl" {
+    scope "sole"
+    role "DUB package manifest and build configurations (D + tgc + prohelp)."
+  }
+}

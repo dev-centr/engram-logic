@@ -1,0 +1,37 @@
+# Allow-list .gitignore (ignore everything by default, allow explicitly)
+*
+
+!.gitignore
+!LICENSE
+!VERSION
+!README.adoc
+!CHANGELOG.adoc
+!dub.sdl
+!help.kdl
+
+!.devcentr/
+!.devcentr/**
+
+!source/
+!source/**
+
+!fixtures/
+!fixtures/**
+
+!tests/
+!tests/**
+
+# Never allow-list local state, secrets, or build outputs
+.dub/
+bin/
+build/
+target/
+*.exe
+*.pdb
+*.obj
+*.lib
+*.o
+*.a
+*.log
+.env
+.env.*

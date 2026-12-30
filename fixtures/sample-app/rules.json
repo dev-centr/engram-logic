@@ -1,0 +1,20 @@
+{
+  "name": "sample-app-fixture",
+  "depends_on": ["mod:sample.auth", "mod:dispatcher"],
+  "rules": [
+    {
+      "from": "fn:routeRequest",
+      "to": "fn:validateSession",
+      "kind": "requires",
+      "label": "auth_before_route",
+      "conditions": ["auth=enabled"]
+    },
+    {
+      "from": "fn:validateSession",
+      "to": "fn:lookupToken",
+      "kind": "calls",
+      "label": "session_token_lookup",
+      "conditions": ["store=ready"]
+    }
+  ]
+}
