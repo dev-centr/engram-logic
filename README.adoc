@@ -1,6 +1,12 @@
 = Engram-Logic
 
-Self-revising neuro-symbolic code connectome in D (`tgc` thread-local GC) with a deterministic 50-mutation benchmark against stateless context slicing.
+Self-updating codebase rules memory for AI agents that remembers past bug fixes, catches regressions, and avoids repeating the same mistakes.
+
+== In Plain English
+
+Most AI coding agents start every fix with a blank slate. They can find a bug when tests point right at it, yet later overwrite an earlier fix, repeat the same mistake, or struggle when hidden state hides the real cause.
+
+`engram-logic` acts like a *living engineering notebook* tied to your codebase and test suite. Whenever a fix passes real checks, it stores the lesson as a scoped rule—including exceptions (*"do X unless Y"*)—and cleans up cluttered rules over time. When something breaks later, it checks what it remembers first so old fixes stay protected.
 
 == Scope and Scientific Framing
 
@@ -8,7 +14,9 @@ Self-revising neuro-symbolic code connectome in D (`tgc` thread-local GC) with a
 
 It intentionally does *not* claim to solve unconstrained perception, first-order variable binding over raw pixels, or continual learning in general. Where intermediate probes are absent, fault localization returns a ranked suspect set instead of claiming certainty.
 
-== Architecture
+== How It Works (Technical)
+
+Self-revising neuro-symbolic code connectome in D (`tgc` thread-local GC) with a deterministic 50-mutation benchmark against stateless context slicing.
 
 [cols="1,3",options="header"]
 |===

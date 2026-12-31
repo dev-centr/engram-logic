@@ -1,5 +1,5 @@
 name "engram-logic"
-description "Self-revising neuro-symbolic code connectome with defeasible logic, provenance semirings, episodic engrams, and a 50-mutation benchmark."
+description "Self-updating codebase rules memory for AI agents that remembers past bug fixes, catches regressions, and avoids repeating the same mistakes"
 authors "Ryan Johnson"
 copyright "Copyright (c) 2026 DevCentr"
 license "MIT"
