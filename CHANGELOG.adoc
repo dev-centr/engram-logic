@@ -6,6 +6,7 @@ All notable changes to `engram-logic` are recorded here.
 
 === File-manager launch notice
 * Starting the command from a file manager shows a notice window with the command output.
+* The notice stays open after the command exits, with the captured output still readable.
 
 == 0.1.0 — 2026-12-30
 
