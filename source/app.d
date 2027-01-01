@@ -1,6 +1,8 @@
 module app;
 
 import tgc.gcobj;
+import dui.cli_launch : CliLaunchSpec;
+import dui.window.cli_launch_window : runCliWithLaunchWindow;
 
 import std.algorithm : canFind, startsWith;
 import std.conv : to;
@@ -25,6 +27,13 @@ private class UsageException : Exception
 }
 
 int main(string[] args)
+{
+	CliLaunchSpec spec;
+	spec.toolName = "Engram Logic";
+	return runCliWithLaunchWindow(spec, () => runEngramCli(args));
+}
+
+int runEngramCli(string[] args)
 {
 	if (args.length >= 2 && (args[1] == "--version" || args[1] == "-V"))
 	{
